@@ -1,0 +1,65 @@
+/* Venobox - Responsive Lightbox Plugin */
+/* Version: 1.8.0 */
+/* Author: M. A. M. */
+/* License: MIT License */
+
+.venobox {
+    position: relative;
+    display: inline-block;
+    cursor: pointer;
+}
+
+.venobox:before {
+    content: '';
+    display: block;
+    padding-top: 100%;
+}
+
+.venobox img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.venobox .venobox-content {
+    display: none;
+}
+
+.venobox.open .venobox-content {
+    display: block;
+}
+
+.venobox.open .venobox-overlay {
+    display: block;
+}
+
+.venobox-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: none;
+    z-index: 9999;
+}
+
+.venobox-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    color: #fff;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.venobox-caption {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    color: #fff;
+    font-size: 16px;
+}
