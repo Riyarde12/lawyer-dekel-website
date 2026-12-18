@@ -80,39 +80,108 @@ function hideNotification() {
     }
 }
 
+// Toggle Submit Button based on checkbox
+function toggleSubmitButton() {
+    const checkbox = document.getElementById('terms-checkbox');
+    const submitBtn = document.getElementById('submit-btn');
+
+    if (checkbox && submitBtn) {
+        submitBtn.disabled = !checkbox.checked;
+    }
+}
+
 function sendEmailWithTemplateParams(e) {
     e.preventDefault();
+    e.stopPropagation();
 
-    // Show loading indicator
-    document.getElementById("submit-btn").disabled = true;
-    document.getElementById("submit-btn").textContent = "שולח...";
+    // Check if terms are accepted
+    const termsCheckbox = document.getElementById('terms-checkbox');
+    if (!termsCheckbox || !termsCheckbox.checked) {
+        alert('נא לאשר את תנאי השימוש ומדיניות הפרטיות');
+        return false;
+    }
 
-    // Create template parameters object to ensure all fields are sent properly
-    const templateParams = {
-        name: document.getElementById('from_name').value,
-        email: document.getElementById('user_email').value,
-        title: document.getElementById('subject').value,
+    // Store form data with correct EmailJS template field names
+    const formData = {
+        from_name: document.getElementById('from_name').value,
+        user_email: document.getElementById('user_email').value,
+        subject: document.getElementById('subject').value,
         phone: document.getElementById('phone').value,
         message: document.getElementById('message').value
-    };    // Send email using EmailJS send method with parameters object from config
+    };
+
+    console.log('Form data stored:', formData);
+
+    // Verify data is not empty
+    if (!formData.from_name || !formData.user_email || !formData.message) {
+        alert('נא למלא את כל השדות הנדרשים');
+        return false;
+    }
+
+    // Validate email format
+    const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+    if (!emailPattern.test(formData.user_email)) {
+        showNotification('נא להזין כתובת אימייל תקינה (לדוגמה: example@domain.com)', 'error');
+        document.getElementById('user_email').focus();
+        return false;
+    }
+
+    // Send email directly (no modal)
+    sendEmailNow(formData);
+
+    return false;
+}
+
+function sendEmailNow(templateParams) {
+    console.log('sendEmailNow called with params:', templateParams);
+
+    // Get the submit button
+    const submitBtn = document.getElementById("submit-btn");
+
+    // Show loading indicator
+    if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "שולח...";
+    }
+
+    // Send email using EmailJS send method with parameters object from config
     const { serviceID, templateID } = window.EMAILJS_CONFIG || {
         serviceID: "service_vdngt8n",
         templateID: "template_0dyulej"
     };
+
+    console.log('Sending to EmailJS - Service:', serviceID, 'Template:', templateID);
 
     emailjs.send(serviceID, templateID, templateParams)
         .then(function () {
             // Success message
             console.log("Email sent successfully!");
             showNotification("ההודעה נשלחה בהצלחה! נחזור אליך בהקדם.", "success");
-            document.getElementById("contact-form").reset();
-            document.getElementById("submit-btn").disabled = false;
-            document.getElementById("submit-btn").textContent = "שלח עכשיו";
+
+            // NOW reset the form
+            const form = document.getElementById("contact-form");
+            if (form) {
+                form.reset();
+            }
+
+            // Reset checkbox and button state
+            const checkbox = document.getElementById('terms-checkbox');
+            if (checkbox) {
+                checkbox.checked = false;
+            }
+
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.textContent = "שלח עכשיו";
+            }
         }, function (error) {
             // Error message
             console.error("EmailJS error:", error);
             showNotification("אירעה שגיאה בשליחת ההודעה. נא לנסות שוב מאוחר יותר.", "error");
-            document.getElementById("submit-btn").disabled = false;
-            document.getElementById("submit-btn").textContent = "שלח עכשיו";
+
+            if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.textContent = "שלח עכשיו";
+            }
         });
 }

@@ -133,6 +133,7 @@
         height: fit-content;
     }
 
+
     /*service section*/
 
     .service-desc p {
@@ -1526,6 +1527,9 @@
         width: 93%;
     }
 
+
+
+
     /*service section*/
 
     .service-section {
@@ -1989,7 +1993,11 @@
         font-size: 28px;
     }
 
+    /* Accessibility Page */
 
+    .accessibility-mobile-padding {
+        padding: 33px;
+    }
 }
 
 /* small mobile :320px. */
@@ -2495,11 +2503,11 @@
     /*Footer section*/
 
     .footer-section {
-        padding: 75px 0 0px;
+        padding: 80px 0 0px;
     }
 
     .footer-section .container {
-        width: 80%;
+        width: 90%;
     }
 
     h4.widget-title {
@@ -2677,6 +2685,12 @@
 
     .blog-details-meta {
         padding: 16px 15px;
+    }
+
+    /* Accessibility Page */
+
+    .accessibility-mobile-padding {
+        padding: 33px;
     }
 
 }

@@ -27,6 +27,21 @@
 ======================================*
  */
 
+/* Global overflow fix */
+html {
+    overflow-x: hidden;
+    width: 100%;
+}
+
+body {
+    overflow-x: hidden;
+    width: 100%;
+    max-width: 100%;
+}
+
+* {
+    box-sizing: border-box;
+}
 
 /* Font settings are now managed in fonts.css */
 
@@ -85,7 +100,7 @@ h6 {
 .lawyer_nav_manu.align-items-center .row.align-items-center .logo img {
     height: 60px;
     /* Reduced from 90px for better fit */
-    padding: 5px 0;
+    padding: 0 0;
     /* Added padding for better spacing */
     max-width: 100%;
     /* Ensure the logo doesn't overflow */
@@ -212,6 +227,7 @@ nav.lawyer_menu {
     display: block;
     /* margin: 36px 16px; */
     -webkit-transition: .5s;
+    transition: .5s;
     color: #fff;
     font-family: var(--primary-font);
     position: relative;
@@ -319,7 +335,7 @@ nav.lawyer_menu>ul>li>a span {
     position: absolute;
     left: 0;
     top: 130%;
-    width: 217px;
+    width: 200px;
     text-align: left;
     background: #fff;
     margin: 0;
@@ -337,6 +353,7 @@ nav.lawyer_menu>ul>li>a span {
 }
 
 .lawyer_menu ul li:hover>.sub-menu {
+    filter: opacity(1);
     -ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=100)";
     visibility: visible;
     top: 100%;
@@ -359,6 +376,7 @@ nav.lawyer_menu>ul>li>a span {
     font-weight: 400;
     text-transform: capitalize;
     -webkit-transition: .1s;
+    transition: .1s;
     visibility: inherit !important;
     color: #191514 !important;
 
@@ -419,7 +437,6 @@ nav.lawyer_menu>ul>li>a span {
     position: relative;
 }
 
-.lawyer_menu ul .sub-menu .sub-menu .sub-menu .sub-menu {}
 
 .lawyer_menu ul .sub-menu .sub-menu .sub-menu li:hover>.sub-menu {
     opacity: 1;
@@ -458,7 +475,7 @@ nav.lawyer_menu>ul>li>a span {
     background-size: cover;
     background-position: center;
     height: 500px;
-    background-position-y: -81px;
+    background-position-y: -45px;
 }
 
 /*hero title*/
@@ -879,6 +896,7 @@ p.about-pt {
     z-index: 1;
     overflow: hidden;
     margin-bottom: 30px;
+    min-height: 465px;
 }
 
 .lawyer-service-single-box:before {
@@ -931,6 +949,7 @@ p.about-pt {
 
 .service-desc p {
     transition: .5s;
+    min-height: 196px;
 }
 
 .service-button a {
@@ -1307,8 +1326,12 @@ button.accordion.active:after {
 --< lawyer contact section Css -->
 ======================================================**/
 
+.contact-button-section.text-center.py-5 .container {
+    display: flex;
+}
+
 .contact-section {
-    background: #F7F7FB;
+    background: #e8e8e8a6;
     padding: 100px 0 120px;
 }
 
@@ -2428,6 +2451,16 @@ span.post {
     padding-right: 0;
 }
 
+.footer-bottom-menu.text-right {
+    /* width: 304px; */
+}
+
+.footer-bottom-menu.text-right ul {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
 .company-desc-info {
     padding: 59px 0 0;
 }
@@ -2435,6 +2468,8 @@ span.post {
 .company-desc-info p {
     color: #fff;
     padding: 0 0 11px;
+    display: flex;
+    gap: 10px;
 }
 
 .company-desc-info p i {
@@ -2460,7 +2495,7 @@ span.post {
 
 .company-social-info ul li a {
     display: inline-block;
-    margin: 9px 3px 0;
+    /* margin: 9px 3px 0; */
     font-size: 14px;
     width: 30px;
     height: 30px;
@@ -2723,7 +2758,7 @@ ul.footer-widget-list li:hover a {
 }
 
 .scroll-area .go-top.active {
-    top: 95%;
+    top: 91%;
     -webkit-transform: translateY(-98%);
     -moz-transform: translateY(-98%);
     opacity: 1;
@@ -3567,12 +3602,14 @@ span.rights-reply {
 }
 
 /*/ When page loaded /*/
+/* Same movement as the former left/right: -100% (the section is 52% wide, so 100% of the viewport = 100%/0.52 of the section),
+   done with transform so it causes no layout shift (CLS). */
 .loaded .loder-section.left-section {
-    left: -100%;
+    transform: translateX(calc(-100% / 0.52));
 }
 
 .loaded .loder-section.right-section {
-    right: -100%;
+    transform: translateX(calc(100% / 0.52));
 }
 
 .loaded .loader-wrapper {

@@ -214,7 +214,7 @@ a.meanmenu-reveal {
 
 .mean-container .mean-bar::before {
   content: "";
-  background: url('../images/LawyerMayanLogoWhite.svg') no-repeat;
+  background: no-repeat; /* logo file never existed (404); the bar always rendered without it */
   background-size: contain;
   width: 120px;
   height: 40px;

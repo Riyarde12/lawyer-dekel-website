@@ -1,0 +1,247 @@
+/* Accessibility Statement Page Styles */
+
+@font-face {
+    font-family: 'Open Sans Condensed';
+    src: url('../fonts/OpenSans_Condensed-Light.ttf') format('truetype');
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+}
+
+:root {
+    --primary-font: 'Open Sans Condensed', sans-serif;
+    --heading-font: 'Open Sans Condensed', sans-serif;
+    --primary-color: #eecd95;
+    --text-color: #333;
+    --bg-light: #f9f9f9;
+}
+
+body,
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+a,
+span,
+li {
+    font-family: var(--primary-font);
+}
+
+/* Skip to content link for accessibility */
+.skip-to-content {
+    position: absolute;
+    left: -9999px;
+    z-index: 999;
+    padding: 1em;
+    background-color: var(--primary-color);
+    color: #000;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.skip-to-content:focus {
+    left: 50%;
+    transform: translateX(-50%);
+    top: 10px;
+}
+
+/* Enhanced focus indicators */
+a:focus,
+button:focus,
+input:focus,
+textarea:focus,
+select:focus {
+    outline: 3px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+/* Accessibility Statement Specific Styles */
+.accessibility-statement-section {
+    padding: 60px 0;
+    background-color: #fff;
+}
+
+.accessibility-header {
+    text-align: center;
+    margin-bottom: 40px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid var(--primary-color);
+}
+
+.accessibility-header h1 {
+    font-size: 2.5rem;
+    color: var(--text-color);
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.last-updated {
+    color: #666;
+    font-size: 1rem;
+    font-style: italic;
+}
+
+/* Move accessibility icon to bottom left, just above the footer */
+body .uwy.userway_p1 .userway_buttons_wrapper {
+    position: fixed;
+    left: 30px;
+    bottom: 60px;
+    z-index: 9999;
+    background: #f5d488;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    cursor: pointer;
+    transition: box-shadow 0.2s;
+}
+
+
+.accessibility-content h3 {
+    font-size: 1.5rem;
+    color: var(--text-color);
+    margin-top: 30px;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.accessibility-content h4 {
+    font-size: 1.25rem;
+    color: var(--text-color);
+    margin-top: 20px;
+    margin-bottom: 10px;
+    font-weight: 500;
+}
+
+.accessibility-content p {
+    margin-bottom: 15px;
+    color: var(--text-color);
+    font-size: 1.05rem;
+}
+
+.accessibility-content ul,
+.accessibility-content ol {
+    margin-right: 10px;
+    margin-left: 0;
+    margin-bottom: 20px;
+    padding-right: 10px;
+    padding-left: 0;
+}
+
+.accessibility-content li {
+    margin-bottom: 10px;
+    color: var(--text-color);
+    font-size: 1.05rem;
+    word-wrap: break-word;
+}
+
+.accessibility-content strong {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.intro-box {
+    background-color: var(--bg-light);
+    padding: 25px;
+    border-radius: 8px;
+    margin: 30px 0;
+    border-right: 4px solid var(--primary-color);
+    box-sizing: border-box;
+}
+
+.contact-box {
+    background-color: var(--bg-light);
+    padding: 25px;
+    border-radius: 8px;
+    margin-top: 30px;
+    border-right: 4px solid var(--primary-color);
+    box-sizing: border-box;
+}
+
+.contact-box p {
+    margin-bottom: 8px;
+}
+
+.contact-box strong {
+    color: var(--primary-color);
+}
+
+.section-divider {
+    height: 2px;
+    background: linear-gradient(to left, transparent, var(--primary-color), transparent);
+    margin: 40px 0;
+}
+
+.feature-list {
+    list-style: none;
+    padding-right: 0;
+}
+
+.feature-list li {
+    padding-right: 30px;
+    position: relative;
+    margin-bottom: 15px;
+}
+
+.feature-list li::before {
+    content: "✓";
+    position: absolute;
+    right: 0;
+    color: var(--primary-color);
+    font-weight: 700;
+    font-size: 1.3rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .accessibility-header h1 {
+        font-size: 1.75rem;
+    }
+
+    .accessibility-content h2 {
+        font-size: 1.4rem;
+    }
+
+    .accessibility-content h3 {
+        font-size: 1.2rem;
+    }
+
+    .accessibility-content {
+        padding: 0 10px;
+    }
+
+    .accessibility-content p,
+    .accessibility-content li {
+        font-size: 1rem;
+    }
+
+    .accessibility-content ul,
+    .accessibility-content ol {
+        margin-right: 5px;
+        padding-right: 5px;
+    }
+
+    .intro-box,
+    .contact-box {
+        padding: 15px;
+        margin: 15px 0;
+    }
+
+    .accessibility-statement-section {
+        padding: 30px 0;
+    }
+
+    .feature-list li {
+        padding-right: 25px;
+    }
+
+    .feature-list li::before {
+        font-size: 1.1rem;
+    }
+}

@@ -59,6 +59,7 @@
     flex: 0 0 auto;
     width: auto;
     max-width: fit-content;
+    padding-right: 0;
 }
 
 /* Menu adjustments to ensure proper alignment */
@@ -446,3 +447,70 @@ img:not([src]) {
     width: 100%;
     height: 100%;
 }
+
+/* ---- h2.h1-style: section headings that used to be <h1> (accessibility: one H1 per page).
+   These rules mirror every h1 rule so the look stays exactly the same; generated from the h1 rules, keep in sync. ---- */
+h2.h1-style { font-size: 2em; margin-block-start: 0.67em; margin-block-end: 0.67em; } /* browser default for h1 */
+h2.h1-style { margin-top: 0px; margin-bottom: 0.5rem; }
+h2.h1-style { margin-bottom: 0.5rem; font-weight: 500; line-height: 1.2; }
+h2.h1-style { font-size: 2.5rem; }
+h2.h1-style { color: rgb(25, 21, 20); font-family: var(--heading-font); font-style: normal; margin-bottom: 0px; margin-top: 10px; line-height: 1.2; font-weight: 700; transition: 0.5s; font-size: 42px; }
+h2.h1-style { font-size: 42px; }
+h2.h1-style a { color: rgb(27, 52, 52); transition: 0.5s; text-decoration: none; }
+.white h2.h1-style { color: rgb(255, 255, 255); }
+h2.h1-style { font-family: var(--heading-font); }
+h2.h1-style { font-family: var(--heading-font); }
+.lawyer-section-title h2.h1-style { font-family: var(--heading-font); }
+.hero-title h2.h1-style { font-size: 65px; color: rgb(255, 255, 255); line-height: 80px; margin-top: 0px; }
+.hero3 .hero-title h2.h1-style { font-size: 55px; color: rgb(255, 255, 255); line-height: 72px; margin-top: 0px; }
+.lawyer-section-title h2.h1-style { font-size: 40px; line-height: 45px; }
+.faq-section .lawyer-section-title h2.h1-style { margin-top: 0px; }
+.lawyer-section-title h2.h1-style span { color: rgb(181, 154, 108); }
+h2.h1-style.section-text { margin-top: 0px; }
+.style-two .about-extra-single-box .lawyer-section-title h2.h1-style { font-size: 39px; }
+.about-section.style-four .lawyer-section-title h2.h1-style { padding: 0px 0px 0px 30px; }
+h2.h1-style.about-border2 { position: relative; }
+h2.h1-style.about-border2::before { position: absolute; content: ""; left: 0px; top: 8px; height: 85px; width: 2px; background: rgb(181, 154, 109); }
+.counter-title h2.h1-style { font-size: 50px; display: inline-block; padding: 0px 0px 3px; }
+.upp .counter-title h2.h1-style { color: rgb(181, 154, 107); }
+.skill-section .lawyer-section-title h2.h1-style { margin-top: 0px; }
+.style-two.testimonial-section .lawyer-section-title h2.h1-style { margin-top: 0px; }
+h2.h1-style.all-top { margin-top: 10px !important; }
+.breatcam-title h2.h1-style { font-size: 60px; color: rgb(255, 255, 255); padding: 0px 0px 15px; }
+@media (min-width: 992px) and (max-width: 1199px) { .hero-title h2.h1-style { font-size: 60px; line-height: 75px; } }
+@media (min-width: 992px) and (max-width: 1199px) { .lawyer-section-title h2.h1-style { font-size: 30px; line-height: 30px; } }
+@media (min-width: 992px) and (max-width: 1199px) { .style-two .about-extra-single-box .lawyer-section-title h2.h1-style { font-size: 30px; } }
+@media (min-width: 768px) and (max-width: 991px) { .hero-title h2.h1-style { font-size: 48px; line-height: 62px; } }
+@media (min-width: 768px) and (max-width: 991px) { .lawyer-section-title h2.h1-style { font-size: 26px; line-height: 30px; } }
+@media (min-width: 768px) and (max-width: 991px) { .about-section.style-two .lawyer-section-title h2.h1-style { font-size: 22px; } }
+@media (min-width: 768px) and (max-width: 991px) { .counter-title h2.h1-style { font-size: 38px; } }
+@media (min-width: 768px) and (max-width: 991px) { .breatcam-title h2.h1-style { font-size: 45px; } }
+@media (min-width: 768px) and (max-width: 991px) { .case-study-details-main-title h2.h1-style { font-size: 30px; } }
+@media only screen and (min-width: 600px) and (max-width: 767px) { .hero-title h2.h1-style { font-size: 48px; line-height: 62px; } }
+@media only screen and (min-width: 600px) and (max-width: 767px) { .lawyer-section-title h2.h1-style { font-size: 26px; line-height: 35px; } }
+@media only screen and (min-width: 600px) and (max-width: 767px) { .style-two .about-extra-single-box .lawyer-section-title h2.h1-style { font-size: 30px; } }
+@media only screen and (min-width: 600px) and (max-width: 767px) { .hero3 .hero-title h2.h1-style { font-size: 40px; line-height: 60px; } }
+@media only screen and (min-width: 600px) and (max-width: 767px) { .breatcam-title h2.h1-style { font-size: 45px; } }
+@media only screen and (min-width: 600px) and (max-width: 767px) { .case-study-details-main-title h2.h1-style { font-size: 25px; } }
+@media only screen and (min-width: 480px) and (max-width: 599px) { .hero-title h2.h1-style { font-size: 38px; line-height: 58px; } }
+@media only screen and (min-width: 480px) and (max-width: 599px) { .lawyer-section-title h2.h1-style { font-size: 26px; line-height: 35px; } }
+@media only screen and (min-width: 480px) and (max-width: 599px) { .style-two .about-extra-single-box .lawyer-section-title h2.h1-style { font-size: 26px; } }
+@media only screen and (min-width: 480px) and (max-width: 599px) { .hero3 .hero-title h2.h1-style { font-size: 36px; line-height: 60px; } }
+@media only screen and (min-width: 480px) and (max-width: 599px) { .breatcam-title h2.h1-style { font-size: 40px; } }
+@media only screen and (min-width: 480px) and (max-width: 599px) { .case-study-details-main-title h2.h1-style { font-size: 28px; } }
+@media only screen and (min-width: 320px) and (max-width: 479px) { .hero-title h2.h1-style { font-size: 27px; line-height: 40px; } }
+@media only screen and (min-width: 320px) and (max-width: 479px) { .lawyer-section-title h2.h1-style { font-size: 22px; line-height: 26px; } }
+@media only screen and (min-width: 320px) and (max-width: 479px) { .about-section.style-two .lawyer-section-title h2.h1-style { font-size: 19px; line-height: 21px; } }
+@media only screen and (min-width: 320px) and (max-width: 479px) { .counter-title h2.h1-style { font-size: 40px; } }
+@media only screen and (min-width: 320px) and (max-width: 479px) { .breatcam-title h2.h1-style { font-size: 30px; } }
+@media only screen and (min-width: 320px) and (max-width: 479px) { .hero3 .hero-title h2.h1-style { font-size: 25px; line-height: 40px; } }
+@media only screen and (min-width: 320px) and (max-width: 479px) { .case-study-details-main-title h2.h1-style { font-size: 25px; } }
+.breatcam-title h2.h1-style { font-size: 42px; font-weight: 700; line-height: 1.2; margin-bottom: 15px; }
+html[dir="rtl"] .lawyer-section-title h2.h1-style, html[dir="rtl"] .section-title h2.h1-style, html[dir="rtl"] h2.h1-style, html[dir="rtl"] .breatcam-title h2.h1-style { letter-spacing: -0.5px; line-height: 1.4; }
+@media only screen and (max-width: 991px) { html[dir="rtl"] h2.h1-style, html[dir="rtl"] .lawyer-section-title h2.h1-style, html[dir="rtl"] .section-title h2.h1-style { font-size: 31px !important; line-height: 1.3; } }
+html[dir="rtl"] .breatcam-title h2.h1-style { font-size: 38px !important; }
+@media only screen and (max-width: 767px) { .breatcam-title h2.h1-style, .section-title h2.h1-style, .lawyer-section-title h2.h1-style, h2.h1-style, .hero-title h2.h1-style, .hero3 .hero-title h2.h1-style, .content-title h2.h1-style, .about-extra-single-box .lawyer-section-title h2.h1-style { font-size: 31px !important; line-height: 1.3; } }
+@media only screen and (min-width: 768px) and (max-width: 991px) { .breatcam-title h2.h1-style, .section-title h2.h1-style, .lawyer-section-title h2.h1-style, h2.h1-style, .hero-title h2.h1-style, .hero3 .hero-title h2.h1-style, .content-title h2.h1-style { font-size: 31px !important; line-height: 1.3; } }
+@media print { .breatcam-title h2.h1-style { font-size: 24pt; margin-bottom: 10px; } }
+@media only screen and (max-width: 991px) { .container h2.h1-style, section h2.h1-style, .footer-section h2.h1-style, .header h2.h1-style, .lawyer_nav_manu h2.h1-style, .case-study-section h2.h1-style, .about-section h2.h1-style, .service-section h2.h1-style, .blog-section h2.h1-style { font-size: 31px !important; line-height: 1.3; } }
+div[class*="title"] h2.h1-style, div[class*="section"] h2.h1-style { font-size: 38px !important; }

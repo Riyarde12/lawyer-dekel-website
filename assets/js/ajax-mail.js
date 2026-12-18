@@ -1,21 +1,27 @@
 window.addEventListener("DOMContentLoaded", function () {
   // get the form elements defined in your form HTML above
 
-  v  var form = document.getElementById("DRTheme-form");
+  var form = document.getElementById("contact-form");
   // var button = document.getElementById("my-form-button");
   var status = document.getElementById("status");
+
+  // Check if form exists before adding event listeners
+  if (!form) {
+    console.log("Contact form not found on this page");
+    return;
+  }
 
   // Success and Error functions for after the form is submitted
 
   function success() {
     form.reset();
     status.classList.add("success");
-    status.innerHTML = "Thank you message sent.!";
+    // status.innerHTML = "Thank you message sent.!";
   }
 
   function error() {
     status.classList.add("error");
-    status.innerHTML = "Oops! There was a problem.";
+    // status.innerHTML = "Oops! There was a problem.";
   }
 
   // handle the form submission event
@@ -25,7 +31,8 @@ window.addEventListener("DOMContentLoaded", function () {
     var data = new FormData(form);
     ajax(form.method, form.action, data, success, error);
   });
- an AJAX request;
+
+  // Function to make an AJAX request
 
   function ajax(method, url, data, success, error) {
     var xhr = new XMLHttpRequest();
@@ -41,3 +48,4 @@ window.addEventListener("DOMContentLoaded", function () {
     };
     xhr.send(data);
   }
+});  // Close the DOMContentLoaded event listener

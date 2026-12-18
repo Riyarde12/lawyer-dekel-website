@@ -190,6 +190,14 @@
         animation: 'fade'
     });
 
+    // Accessible names for controls created by plugins (scrollUp, meanmenu). Attributes only; no visual change.
+    function setPluginControlLabels() {
+        $('#scrollUp').attr('aria-label', 'חזרה לראש הדף');
+        $('.meanmenu-reveal').attr('aria-label', 'תפריט ניווט');
+    }
+    setPluginControlLabels();
+    wind.on('resize', setPluginControlLabels);
+
     $(document).ready(function () {
         $('#bar1').barfiller({ duration: 7000 });
         $('#bar2').barfiller({ duration: 7000 });
@@ -332,3 +340,65 @@
 
 
 })(jQuery);
+
+// Cookie Consent Modal Functionality
+(function () {
+    'use strict';
+
+    // Check if cookie consent has been shown in this session
+    function checkCookieConsent() {
+        const consentShown = sessionStorage.getItem('cookieConsentShown');
+
+        if (!consentShown) {
+            // Show modal after a short delay to ensure page is loaded
+            setTimeout(function () {
+                showCookieConsent();
+            }, 1000);
+        }
+    }
+
+    // Show cookie consent modal
+    function showCookieConsent() {
+        const modal = document.getElementById('cookie-consent-modal');
+        if (modal) {
+            modal.classList.add('show');
+        }
+    }
+
+    // Hide cookie consent modal
+    function hideCookieConsent() {
+        const modal = document.getElementById('cookie-consent-modal');
+        if (modal) {
+            modal.classList.remove('show');
+        }
+    }
+
+    // Close cookie consent (without accepting)
+    window.closeCookieConsent = function () {
+        hideCookieConsent();
+        sessionStorage.setItem('cookieConsentShown', 'true');
+    };
+
+    // Accept cookie consent
+    window.acceptCookieConsent = function () {
+        sessionStorage.setItem('cookieConsentShown', 'true');
+        hideCookieConsent();
+    };
+
+    // Close on ESC key
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+            const modal = document.getElementById('cookie-consent-modal');
+            if (modal && modal.classList.contains('show')) {
+                closeCookieConsent();
+            }
+        }
+    });
+
+    // Initialize on DOM ready
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', checkCookieConsent);
+    } else {
+        checkCookieConsent();
+    }
+})();
